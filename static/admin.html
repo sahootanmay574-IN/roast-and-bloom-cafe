@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Sheet &amp; Automations — Roast &amp; Bloom Cafe</title>
+  <meta name="description" content="Manage cafe customer data, export CSV sheets, run birthday automations, and broadcast ongoing offers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">☕</span>
+        <span class="brand-serif">Roast &amp; Bloom</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="nav-pill">Customer Front Page</a>
+        <a href="/admin" class="nav-pill active">Customer Sheet &amp; Automations</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="margin-bottom: 24px;">
+      <div class="hero-kicker">Owner Control Room</div>
+      <h1>Customer Sheet &amp; Automations</h1>
+      <p>View everyone who scanned your QR code, track repeat visits, send birthday treats, and broadcast offers.</p>
+    </section>
+
+    <!-- Summary Strip -->
+    <section class="stats-row" aria-label="Summary metrics">
+      <div class="stat-card">
+        <div class="stat-label">Total Customers</div>
+        <div id="stat-total" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Opted-In</div>
+        <div id="stat-optin" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Birthdays Today</div>
+        <div id="stat-birthdays" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Messages Sent</div>
+        <div id="stat-messages" class="stat-value">0</div>
+      </div>
+    </section>
+
+    <!-- Customer Sheet Section -->
+    <section class="card" aria-labelledby="sheet-heading">
+      <div class="toolbar">
+        <div>
+          <h2 id="sheet-heading" class="card-title">Customer Sheet</h2>
+          <p class="card-sub" style="margin-bottom: 0;">Stored permanently in SQLite (<code>cafe_customers.db</code>) and exportable to Excel/Google Sheets.</p>
+        </div>
+        <div class="toolbar-left">
+          <button id="run-bday-btn" class="btn btn-primary btn-sm">🎂 Run Birthday Check Now</button>
+          <a href="/api/export/csv" class="btn btn-outline btn-sm">⬇ Download CSV Sheet</a>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <input type="text" id="customer-search" class="search-input" placeholder="Search name, phone, or drink..." />
+          <select id="customer-filter" class="search-input" style="min-width: 170px;">
+            <option value="all">All Customers</option>
+            <option value="birthday_today">Birthdays Today</option>
+            <option value="opted_in">Opted-In Only</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Phone / Email</th>
+              <th>Birthday</th>
+              <th>Favorite Drink</th>
+              <th>Visits</th>
+              <th>Welcome Code</th>
+              <th>Opt-In</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="customer-table-body">
+            <tr><td colspan="8" style="text-align:center; color: var(--ink-muted);">Loading customer sheet...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Ongoing Offers & Broadcast + Message Log -->
+    <div class="grid-2 section-spacer">
+      <!-- Offers Manager -->
+      <section class="card" aria-labelledby="manage-offers-heading">
+        <h2 id="manage-offers-heading" class="card-title">Ongoing Offers &amp; Broadcasts</h2>
+        <p class="card-sub">Create an offer to display on the front page, or broadcast it to all opted-in customers.</p>
+
+        <form id="add-offer-form" style="margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--border);">
+          <div class="form-grid">
+            <div class="field">
+              <label for="offer-title">Offer Title *</label>
+              <input type="text" id="offer-title" placeholder="e.g. Weekend Pastry Deal" required />
+            </div>
+            <div class="field">
+              <label for="offer-code">Promo Code *</label>
+              <input type="text" id="offer-code" placeholder="e.g. SWEET15" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="offer-desc">Description *</label>
+            <input type="text" id="offer-desc" placeholder="e.g. 15% off all croissants with any coffee this Sat & Sun." required />
+          </div>
+          <button type="submit" class="btn btn-dark btn-sm">+ Add Offer to Front Page</button>
+        </form>
+
+        <div id="admin-offers-list"></div>
+      </section>
+
+      <!-- Automated Message Log -->
+      <section class="card card-warm" aria-labelledby="logs-heading">
+        <h2 id="logs-heading" class="card-title">Automated Message Log</h2>
+        <p class="card-sub">Every welcome, birthday, and promo message sent by your system.</p>
+        <div id="message-logs-list" style="max-height: 460px; overflow-y: auto;"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roast &amp; Bloom Cafe — VIP Club &amp; Offers</title>
+  <meta name="description" content="Join Roast &amp; Bloom Cafe VIP Club for instant 10% off, personalized birthday treats, and ongoing seasonal coffee offers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">☕</span>
+        <span class="brand-serif">Roast &amp; Bloom</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="nav-pill active">Customer Front Page</a>
+        <a href="/admin" class="nav-pill">Customer Sheet &amp; Automations →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-kicker">Roast &amp; Bloom VIP Club</div>
+      <h1>Your daily coffee ritual, rewarded.</h1>
+      <p>
+        Join our cafe community in 15 seconds. Get <strong>10% off today</strong>, a
+        <strong>free handcrafted drink on your birthday</strong>, and early access to seasonal specials.
+      </p>
+    </section>
+
+    <div class="grid-2">
+      <!-- Customer Signup Card -->
+      <section class="card" aria-labelledby="signup-heading">
+        <h2 id="signup-heading" class="card-title">Join &amp; Claim 10% Off Today</h2>
+        <p class="card-sub">Fill this in once — we'll send your welcome code right away.</p>
+
+        <form id="vip-signup-form">
+          <div class="field">
+            <label for="cust-name">Full Name *</label>
+            <input type="text" id="cust-name" name="name" placeholder="e.g. Ananya Rao" required />
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="cust-phone">WhatsApp / Phone Number *</label>
+              <input type="tel" id="cust-phone" name="phone" placeholder="+91 98765 43210" required />
+            </div>
+            <div class="field">
+              <label for="cust-email">Email (Optional)</label>
+              <input type="email" id="cust-email" name="email" placeholder="ananya@example.com" />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="birth-month">Birth Month *</label>
+              <select id="birth-month" name="birth_month" required>
+                <option value="">Select month</option>
+                <option value="1">January</option>
+                <option value="2">February</option>
+                <option value="3">March</option>
+                <option value="4">April</option>
+                <option value="5">May</option>
+                <option value="6">June</option>
+                <option value="7">July</option>
+                <option value="8">August</option>
+                <option value="9">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="birth-day">Birth Day *</label>
+              <input type="number" id="birth-day" name="birth_day" min="1" max="31" placeholder="1 - 31" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fav-drink">Favorite Drink (So we can personalize your birthday treat)</label>
+            <input type="text" id="fav-drink" name="favorite_drink" placeholder="e.g. Iced Latte, Filter Coffee, Matcha" />
+          </div>
+
+          <label class="checkbox-row" for="opt-in">
+            <input type="checkbox" id="opt-in" name="opt_in" checked />
+            <span>Yes! Send me my birthday treat and ongoing cafe offers via WhatsApp or Email.</span>
+          </label>
+
+          <button type="submit" id="submit-signup-btn" class="btn btn-primary btn-full">
+            Unlock My Welcome Offer
+          </button>
+        </form>
+
+        <div id="welcome-result" class="coupon-box" style="display: none;">
+          <div style="font-weight: 700; color: var(--sage);">Welcome to the VIP Club!</div>
+          <p style="font-size: 0.92rem; margin-top: 4px;">Show this code at the counter for <strong>10% off</strong> today:</p>
+          <div id="welcome-code-display" class="coupon-code">WELCOME-VIP10</div>
+          <p id="welcome-msg-note" style="font-size: 0.84rem; color: var(--ink-muted);"></p>
+        </div>
+      </section>
+
+      <!-- Ongoing Offers Sidebar -->
+      <aside class="card card-warm" aria-labelledby="offers-heading">
+        <h2 id="offers-heading" class="card-title">Ongoing Cafe Offers</h2>
+        <p class="card-sub">Mention any code below at the billing counter.</p>
+        <div id="active-offers-list">
+          <p style="color: var(--ink-muted); font-size: 0.9rem;">Loading current offers...</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
